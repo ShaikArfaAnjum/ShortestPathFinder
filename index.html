@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VignanRoute - Smart Campus Navigation</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">📍</div>
+                    <div>
+                        <h1 class="logo-title">VignanRoute</h1>
+                        <p class="logo-subtitle">Smart Campus Navigation System</p>
+                    </div>
+                </div>
+                <div class="university-badge">
+                    <span class="university-name">Vignan University</span>
+                    <span class="location-badge">Vadlamudi, Guntur</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Control Panel -->
+                <aside class="control-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Find Your Route</h2>
+                        <p class="panel-description">Select start and destination points to calculate the shortest path</p>
+                    </div>
+
+                    <!-- Location Selection Form -->
+                    <form id="routeForm" class="route-form">
+                        <div class="form-group">
+                            <label for="startLocation" class="form-label">
+                                <span class="label-icon start-icon">🟢</span>
+                                Starting Point
+                            </label>
+                            <select id="startLocation" class="form-select" required>
+                                <option value="">Select starting location...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-divider">
+                            <div class="divider-line"></div>
+                            <span class="divider-icon">↓</span>
+                            <div class="divider-line"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destinationLocation" class="form-label">
+                                <span class="label-icon destination-icon">🟠</span>
+                                Destination Point
+                            </label>
+                            <select id="destinationLocation" class="form-select" required>
+                                <option value="">Select destination...</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="findPathBtn">
+                            <span class="btn-icon">🔍</span>
+                            Find Shortest Path
+                        </button>
+                    </form>
+
+                    <!-- Results Section -->
+                    <div id="resultsSection" class="results-section hidden">
+                        <div class="results-header">
+                            <h3 class="results-title">Route Found</h3>
+                            <button id="clearBtn" class="btn-clear">Clear</button>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">📏</div>
+                                <div class="stat-content">
+                                    <p class="stat-label">Total Distance</p>
+                                    <p class="stat-value" id="totalDistance">0 m</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🚶</div>
+                                <div class="stat-content">
+                                    <p class="stat-label">Steps</p>
+                                    <p class="stat-value" id="totalSteps">0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="path-details">
+                            <h4 class="path-title">Step-by-Step Route</h4>
+                            <div id="pathSteps" class="path-steps"></div>
+                        </div>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loadingState" class="loading-state hidden">
+                        <div class="spinner"></div>
+                        <p>Calculating shortest path...</p>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="errorState" class="error-state hidden">
+                        <div class="error-icon">⚠️</div>
+                        <p id="errorMessage">An error occurred</p>
+                    </div>
+                </aside>
+
+                <!-- Map Section -->
+                <section class="map-section">
+                    <div class="map-header">
+                        <h2 class="map-title">Campus Map</h2>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <span class="legend-marker start-marker"></span>
+                                <span>Start</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-marker destination-marker"></span>
+                                <span>Destination</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-marker path-line"></span>
+                                <span>Shortest Path</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="map" class="map-container"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                Developed for Vignan University | Powered by Dijkstra's Algorithm
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
